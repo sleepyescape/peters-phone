@@ -72,6 +72,18 @@ img{max-width:100%;display:block}
 .flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
 .flash.on{animation:fl .5s ease-out}
 @keyframes fl{0%{opacity:1}100%{opacity:0}}
+.intro{position:absolute;inset:0;z-index:70;background:radial-gradient(ellipse at 50% 35%,#1d2340,#07080d 75%);display:none;align-items:center;justify-content:center;padding:24px;color:#fff}
+.intro.on{display:flex}
+.ibox{max-width:330px;text-align:center;animation:fade .5s}
+.ibox[hidden]{display:none}
+.ibox h3{font:800 28px/1.1 "DM Sans",sans-serif;margin:14px 0 12px}
+.ibox p{font-size:16.5px;line-height:1.5;margin:0 0 12px;color:#e3e5ee}
+.ibox p.sm{font-size:14px;color:#a9adbd}
+.ibox b{color:#fff}
+.iic{font-size:46px}
+.ithb{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#fff;font-size:32px;box-shadow:0 4px 14px #0005;animation:pulse 1.6s infinite}
+.ibtn{margin-top:14px;border:0;border-radius:16px;background:var(--pink);color:#fff;font:700 17px "DM Sans",sans-serif;padding:15px 22px;min-height:52px;width:100%}
+.ibtn:active{transform:scale(.97)}
 .thought{position:absolute;left:12px;right:12px;bottom:calc(62px + env(safe-area-inset-bottom));z-index:44;background:#fff;color:#16181d;border-radius:18px;padding:12px 12px 12px 14px;box-shadow:0 10px 30px #0006;display:flex;gap:10px;align-items:center;font-size:15px;line-height:1.35;transform:translateY(20px);opacity:0;pointer-events:none;transition:.35s}
 .thought.on{transform:none;opacity:1;pointer-events:auto}
 .thought b{color:var(--pink)}
@@ -636,6 +648,21 @@ img{max-width:100%;display:block}
     </div>
     
     <div class="camapp" id="camapp"><div class="cbar"><span>SELFIE</span><span id="cstat">● Front camera</span></div><div class="vf" id="vf"><div class="vfn"></div><span class="ftx">Starting front camera…</span><img id="cpic" src="a/cat.webp" alt="A cat taking a selfie, very close to the lens"><p class="nice" id="nice">have a nice day...</p></div><div class="cbot"><span class="thumb"></span><span class="shut"></span><span class="flip">⟲</span></div><div class="flash" id="cflash"></div></div>
+    <div class="intro on" id="intro">
+      <div class="ibox" id="i1">
+        <span class="iic">🌐</span>
+        <h3>Before you start</h3>
+        <p>This story works best in a real <b>browser</b> (Safari or Chrome) with the <b>sound on</b>.</p>
+        <p class="sm">Opened it inside Telegram or Instagram? Tap <b>•••</b> and choose <b>“Open in browser”</b>.</p>
+        <button class="ibtn" id="iGot">Got it</button>
+      </div>
+      <div class="ibox" id="i2" hidden>
+        <span class="ithb">💭</span>
+        <h3>Stuck?</h3>
+        <p>Tap <b>Peter’s thoughts</b>. This button will be in the corner of the screen. Peter will tell you what he wants to do next.</p>
+        <button class="ibtn" id="iGo">What on earth is going on?!?</button>
+      </div>
+    </div>
     <div class="thought" id="thought" role="status"><span class="tk">💭</span><span id="thT" style="flex:1"></span><button id="thX">OK</button></div>
     <button class="thbtn" id="thBtn" aria-label="Peter's thought">💭</button>
     <div class="scream" id="scream"><img src="a/scream.webp" alt=""></div>
@@ -998,6 +1025,8 @@ $('stars').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=+
 $("toProj").onclick=()=>{$("gameover").classList.remove("on");$('cam').classList.remove('on');show('home');setObjective();openApp('proj')};
 
 setObjective(false);
+$('iGot').onclick=()=>{audioOn();sfx.tap();$('i1').hidden=true;$('i2').hidden=false};
+$('iGo').onclick=()=>{audioOn();sfx.pop();$('intro').classList.remove('on')};
 }
 </script>
 </body>
