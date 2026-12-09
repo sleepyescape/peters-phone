@@ -961,7 +961,7 @@ function afterPhoto(){if(S.photo)return;S.photo=true;setObjective();setTimeout((
 
 /* SCROLLR */
 const onOpen={};
-let ytT=0;function ytLoad(){clearTimeout(ytT);$('ytErr').classList.remove('on');const b=$('ytBar');b.style.transition='none';b.style.width='0';void b.offsetWidth;b.style.transition='width 9.6s cubic-bezier(.3,.6,.4,1)';b.style.width='92%';ytT=setTimeout(()=>{if(cur!=='a-yt')return;b.style.transition='width .2s';b.style.width='100%';$('ytErr').classList.add('on');sfx.buzz()},10000)}
+let ytT=0;function ytLoad(){clearTimeout(ytT);$('ytErr').classList.remove('on');const b=$('ytBar');b.style.transition='none';b.style.width='0';void b.offsetWidth;b.style.transition='width 5.6s cubic-bezier(.3,.6,.4,1)';b.style.width='92%';ytT=setTimeout(()=>{if(cur!=='a-yt')return;b.style.transition='width .2s';b.style.width='100%';$('ytErr').classList.add('on');sfx.buzz()},6000)}
 onOpen.yt=ytLoad;$('ytRetry').onclick=()=>{sfx.tap();ytLoad()};
 onOpen.snake=()=>{$('sBest').textContent='Best: '+SN.best;if(!SN.snake.length)sReset();sDraw()};
 
