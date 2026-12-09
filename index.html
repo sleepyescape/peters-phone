@@ -96,6 +96,52 @@ img{max-width:100%;display:block}
 .spad button{border:0;border-radius:14px;min-height:0;height:48px;width:58px;max-width:58px;padding:0;box-sizing:border-box;background:#232a36;color:#fff;font-size:22px}
 .spad button:active{background:var(--pink)}
 .spad [data-d=u]{grid-column:2}.spad [data-d=l]{grid-column:1;grid-row:2}.spad [data-d=d]{grid-column:2;grid-row:2}.spad [data-d=r]{grid-column:3;grid-row:2}
+
+/* v12 */
+#subs em{white-space:nowrap;max-width:none}
+.rw .ic{display:grid;place-items:center}.rw .ic svg{width:20px;height:20px}
+#subs{position:relative;transition:background .3s}
+#subs.hot{background:#fff1f5;box-shadow:inset 4px 0 0 var(--pink)}
+#subs.hot em{color:#fff;background:var(--red);border-radius:999px;padding:5px 11px;font-weight:700;font-size:13px}
+.salert{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;width:calc(100% - 32px);margin:12px 16px 0;padding:14px;border:0;border-radius:16px;background:linear-gradient(135deg,#ff3b30,#ff4d8d);color:#fff;text-align:left;font-size:14px;line-height:1.35;box-shadow:0 8px 22px #ff3b3055}
+.salert[hidden]{display:none}
+.salert i{font-style:normal;font-size:26px}
+.salert em{font-style:normal;background:#fff;color:#ff3b30;font-weight:800;border-radius:999px;padding:7px 12px;white-space:nowrap}
+.tapme{position:relative;animation:tapme 1.6s ease-out infinite;border-radius:16px}
+@keyframes tapme{0%{box-shadow:0 0 0 0 #ff4d8d88}70%{box-shadow:0 0 0 12px #ff4d8d00}100%{box-shadow:0 0 0 0 #ff4d8d00}}
+.story.tapme{animation:none}.story.tapme i{animation:tapme 1.6s ease-out infinite}
+.tapme-f::after{content:"👆";position:absolute;right:-6px;bottom:-14px;font-size:24px;animation:fing 1.2s ease-in-out infinite;pointer-events:none;z-index:2}
+@keyframes fing{50%{transform:translate(-4px,-6px)}}
+/* banner */
+.banner{padding-right:40px}.banner b small{margin-left:8px}
+.bgo{display:inline-block;margin-top:6px;background:var(--pink);color:#fff;font-style:normal;font-weight:700;font-size:12.5px;border-radius:999px;padding:4px 11px;animation:bgo 1.6s ease-in-out infinite}
+@keyframes bgo{50%{transform:scale(1.06)}}
+.bcl{position:absolute;right:8px;top:8px;width:26px;height:26px;border-radius:50%;background:#0000000f;color:#555;display:grid;place-items:center;font-size:17px;line-height:1}
+/* other stories */
+.v2body{flex:1;position:relative;display:grid;place-items:center;overflow:hidden;margin:0 0 10px}
+.v2think{position:absolute;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));background:#fff;color:#111;border-radius:18px;padding:14px 16px;display:grid;gap:10px;box-shadow:0 10px 30px #0009;font-size:15px;line-height:1.4;animation:v2in .4s ease-out}
+.v2think .btn{min-height:46px}
+@keyframes v2in{from{transform:translateY(20px);opacity:0}}
+/* snake pad */
+.spad{grid-template-columns:repeat(3,62px)!important;grid-template-rows:repeat(2,52px)!important;gap:8px!important}
+.spad button{width:62px!important;max-width:62px!important;height:52px!important;border-radius:16px!important;background:linear-gradient(180deg,#323b4a,#222833)!important;border:1px solid #ffffff1a!important;box-shadow:0 4px 0 #0a0d12,0 8px 16px #0006;display:grid;place-items:center;transition:transform .08s,box-shadow .08s;-webkit-tap-highlight-color:transparent}
+.spad button svg{width:22px;height:22px}
+.spad button:active,.spad button.hit{transform:translateY(3px);box-shadow:0 1px 0 #0a0d12;background:linear-gradient(180deg,#ffc27a,#fdb25c)!important}
+.spad button:active svg path,.spad button.hit svg path{stroke:#3a2410}
+/* mini-game */
+.ggoal{display:flex;gap:8px;align-items:center;background:#fff7d6;border:1px solid #f3dd8a;color:#6b5200;border-radius:12px;padding:9px 12px;font-weight:700;font-size:14px}
+.nope{animation:nope .45s ease!important;position:relative}
+@keyframes nope{0%{transform:scale(1)}20%{transform:scale(.93)}40%{transform:scale(.97) translateX(-6px);filter:grayscale(1) brightness(.85)}60%{transform:translateX(6px);filter:grayscale(1) brightness(.85)}80%{transform:translateX(-3px)}100%{transform:none}}
+.ftag{position:absolute;z-index:5;pointer-events:none;background:#16181d;color:#fff;font-weight:700;font-size:13px;border-radius:999px;padding:5px 10px;white-space:nowrap;animation:ftag 1.1s ease-out forwards}
+@keyframes ftag{0%{opacity:0;transform:translate(-50%,6px) scale(.8)}15%{opacity:1;transform:translate(-50%,-6px) scale(1)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-34px)}}
+.glow{animation:glow 1.2s ease-in-out infinite!important;color:var(--pink)!important;border-color:var(--pink)!important}
+@keyframes glow{50%{box-shadow:0 0 0 6px #ff4d8d33;transform:scale(1.05)}}
+.glol{font-size:22px;display:none;animation:lol .9s ease-in-out infinite;margin-left:auto}
+.glol.on{display:inline-block}
+.glol.fast{animation-duration:.45s}
+.glol+.gclock{margin-left:6px}
+@keyframes lol{0%,100%{transform:rotate(-14deg) scale(1)}25%{transform:rotate(0) scale(1.18) translateY(-2px)}50%{transform:rotate(14deg) scale(1)}75%{transform:rotate(0) scale(1.12) translateY(-1px)}}
+@media (prefers-reduced-motion:reduce){.glol,.tapme,.tapme-f::after,.bgo,.glow{animation:none!important}}
 .thought{position:absolute;left:12px;right:12px;bottom:calc(62px + env(safe-area-inset-bottom));z-index:44;background:#fff;color:#16181d;border-radius:18px;padding:12px 12px 12px 14px;box-shadow:0 10px 30px #0006;display:flex;gap:10px;align-items:center;font-size:15px;line-height:1.35;transform:translateY(20px);opacity:0;pointer-events:none;transition:.35s}
 .thought.on{transform:none;opacity:1;pointer-events:auto}
 .thought b{color:var(--pink)}
@@ -407,7 +453,7 @@ img{max-width:100%;display:block}
   <div class="device" id="dev">
     <div class="status"><span id="time">23:41</span><span class="bat">12% <i></i></span></div>
     <button class="island" id="island" aria-live="polite"><span id="obj"></span></button>
-    <button class="banner" id="banner"><span class="ic" id="bIc"></span><span><b><span id="bT"></span><small>now</small></b><span id="bX"></span></span></button>
+    <button class="banner" id="banner"><span class="ic" id="bIc"></span><span><b><span id="bT"></span><small>now</small></b><span id="bX"></span><br><em class="bgo" id="bGo">Tap to open ›</em></span><span class="bcl" id="bCl" role="button" aria-label="Dismiss">×</span></button>
     <div class="tip" id="tip" role="tooltip"></div>
 
     <!-- LOCK -->
@@ -440,8 +486,8 @@ img{max-width:100%;display:block}
       <div class="body" style="top:calc(103px + env(safe-area-inset-top))">
         <div class="stories">
           <button class="story" id="gStory"><i id="gRing"><b style="background:#ff7a59"><img src="a/gwen.webp" alt=""></b></i>gwendolyn</button>
-          <button class="story" data-joke="Archie's story: 14 photos of his new car. Peter skips all 14."><i><b style="background:#7a5af8"><img src="a/archie.webp" alt=""></b></i>archie.g</button>
-          <button class="story" data-joke="Clamages: 3 for 2 on all paperbacks! Peter screenshots it."><i><b style="background:#2bb3a8">C</b></i>clamages</button>
+          <button class="story" id="aStory"><i><b style="background:#7a5af8"><img src="a/archie.webp" alt=""></b></i>archie.g</button>
+          <button class="story" id="cStory"><i><b style="background:#2bb3a8">C</b></i>clamages</button>
         </div>
         <div class="sec">
           <div class="sbox" id="sq">Search Scrollr</div>
@@ -468,6 +514,12 @@ img{max-width:100%;display:block}
         <div class="pstats"><span><b>3</b>posts</span><span><b>41</b>followers</span><span><b>212</b>following<br><span class="small">(mostly shops)</span></span></div>
         <div class="sec"><div class="hl3"><span><i>£</i>Deals</span><span><i>3:2</i>Books</span><span><i>💍</i>£37.50</span><span><i>FT</i>Finance</span><span><i>?</i>Hobbies</span></div>
         <p class="small">Most liked post: a receipt for 3 things he didn’t need, at 70% off.</p></div>
+      </div>
+      <div class="viewer" id="viewer2">
+        <div class="vbar"><i></i></div>
+        <div class="vhead"><b id="v2ava" style="width:34px;height:34px;border-radius:50%;display:grid;place-items:center;overflow:hidden;font-size:16px"></b><span id="v2name"></span> <span style="opacity:.6;font-weight:400" id="v2ago"></span><button class="back" id="v2Close" style="margin-left:auto;color:#fff;font-size:24px" aria-label="Close">×</button></div>
+        <div class="v2body" id="v2body"></div>
+        <div class="v2think" id="v2think" style="display:none"></div>
       </div>
       <div class="viewer" id="viewer">
         <div class="vbar"><i></i></div>
@@ -600,7 +652,7 @@ img{max-width:100%;display:block}
         <div class="snk">
           <canvas id="sCv" width="360" height="360" aria-label="Snake game"></canvas>
           <div class="sov" id="sOv"><b id="sT">Peter Snake</b><span id="sM">Collect the rings. Don’t bite yourself.<br>Swipe or use the arrows.</span><button class="ibtn" id="sPlay">Play</button></div>
-          <div class="spad"><button data-d="u" aria-label="Up">▲</button><button data-d="l" aria-label="Left">◀</button><button data-d="d" aria-label="Down">▼</button><button data-d="r" aria-label="Right">▶</button></div>
+          <div class="spad"><button data-d="u" aria-label="Up"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button data-d="l" aria-label="Left"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button data-d="d" aria-label="Down"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button data-d="r" aria-label="Right"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
           <p class="small" style="color:#8a8f9c;text-align:center" id="sBest">Best: 0</p>
         </div>
       </div>
@@ -623,15 +675,16 @@ img{max-width:100%;display:block}
       <div class="body" style="top:calc(103px + env(safe-area-inset-top))">
         <div id="sMain">
           <div class="rows"><div class="rw"><img class="pava" src="a/peter_ava.webp" alt="" style="width:52px;height:52px"><span><b>Peter Pinter</b><br><span class="small">Senior sales assistant, books</span></span><em></em></div></div>
+          <button class="salert" id="subAlert" hidden><i>⚠️</i><span><b>New subscription!</b><br>Kemble “Everyone (incl. you)”</span><em>Cancel ›</em></button>
           <div class="rows">
-            <button class="rw" id="subs"><span class="ic" style="background:#ff3b30"></span><span>Subscriptions</span><em id="subsN">None ›</em></button>
-            <div class="rw"><span class="ic" style="background:#7a5af8"></span><span>Screen Time</span><em>9 h 12 min a day</em></div>
-            <div class="rw"><span class="ic" style="background:#0a84ff"></span><span>Privacy</span><em>Shared with partners: everything</em></div>
-            <div class="rw"><span class="ic" style="background:#8e8e93"></span><span>Software update</span><em>Kemble Home 2.0 installed</em></div>
+            <button class="rw" id="subs"><span class="ic" style="background:#ff3b30"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-14 5.3M4 12a8 8 0 0 1 14-5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg></span><span>Subscriptions</span><em id="subsN">None ›</em></button>
+            <div class="rw"><span class="ic" style="background:#7a5af8"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9"/></svg></span><span>Screen Time</span><em>9 h 12 min a day</em></div>
+            <div class="rw"><span class="ic" style="background:#0a84ff"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4-3 7.5-7 9-4-1.5-7-5-7-9V6z"/></svg></span><span>Privacy</span><em>Shared with partners: everything</em></div>
+            <div class="rw"><span class="ic" style="background:#8e8e93"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></span><span>Software update</span><em>Kemble Home 2.0 installed</em></div>
           </div>
         </div>
         <div id="sGame" style="display:none">
-          <div class="ghead">Subscriptions · Kemble &amp; Co. <span class="gclock" id="gclock">0:30</span></div>
+          <div class="ghead">Subscriptions · Kemble &amp; Co. <span class="glol" id="glol" aria-hidden="true">😂</span><span class="gclock" id="gclock">0:30</span></div>
           <div class="lvl" id="lvl"><i></i><i></i><i></i><i></i></div>
           <div class="gbody" id="gbody"></div>
         </div>
@@ -735,8 +788,8 @@ function sFood(){let f;do{f=[Math.floor(Math.random()*SN.N),Math.floor(Math.rand
 function sDraw(){const cv=$('sCv'),g=cv.getContext('2d'),c=cv.width/SN.N;g.fillStyle='#151a22';g.fillRect(0,0,cv.width,cv.height);
  g.fillStyle='#1b212b';for(let i=0;i<SN.N;i++)for(let j=0;j<SN.N;j++)if((i+j)%2)g.fillRect(i*c,j*c,c,c);
  g.font=(c*.85)+'px serif';g.textAlign='center';g.textBaseline='middle';g.fillText('💍',SN.food[0]*c+c/2,SN.food[1]*c+c/2+1);
- for(let k=SN.snake.length-1;k>0;k--){const [x,y]=SN.snake[k];g.fillStyle=k%2?'#ff4d8d':'#ff7aa8';g.beginPath();g.arc(x*c+c/2,y*c+c/2,c*.42,0,7);g.fill()}
- const [hx,hy]=SN.snake[0];g.save();g.beginPath();g.arc(hx*c+c/2,hy*c+c/2,c*.68,0,7);g.closePath();g.fillStyle='#ff4d8d';g.fill();g.clip();
+ for(let k=SN.snake.length-1;k>0;k--){const [x,y]=SN.snake[k];const r=c*(.44-.1*k/SN.snake.length);g.fillStyle=k%2?'#fdb25c':'#ffc98a';g.beginPath();g.arc(x*c+c/2,y*c+c/2,r,0,7);g.fill();g.strokeStyle='#c97a2a';g.lineWidth=1.5;g.stroke()}
+ const [hx,hy]=SN.snake[0];g.save();g.beginPath();g.arc(hx*c+c/2,hy*c+c/2,c*.68,0,7);g.closePath();g.fillStyle='#fdb25c';g.fill();g.clip();
  if(sHead.complete)g.drawImage(sHead,hx*c+c/2-c*.62,hy*c+c/2-c*.62,c*1.24,c*1.24);g.restore()}
 function sTick(now){if(!SN.on)return;if(cur!=='a-snake'){SN.on=false;$('sOv').hidden=false;$('sT').textContent='Paused';$('sM').innerHTML='Score: '+SN.score;$('sPlay').textContent='Resume';return}
  if(now-SN.last>SN.step){SN.last=now;SN.dir=SN.next;const h=[SN.snake[0][0]+SN.dir[0],SN.snake[0][1]+SN.dir[1]];
@@ -747,10 +800,10 @@ function sOver(){SN.on=false;sfx.buzz();if(SN.score>SN.best){SN.best=SN.score;tr
  $('sOv').hidden=false;$('sT').textContent='Game over';$('sM').innerHTML='Peter collected <b>'+SN.score+'</b> ring'+(SN.score===1?'':'s')+'.<br>'+['Still cheaper than £37.50.','A bargain he couldn’t pass up.','Gwendolyn would be impressed. Maybe.'][SN.score%3];$('sPlay').textContent='Play again'}
 function sTurn(d){const m={u:[0,-1],d:[0,1],l:[-1,0],r:[1,0]}[d];if(!m)return;if(m[0]===-SN.dir[0]&&m[1]===-SN.dir[1])return;SN.next=m}
 $('sPlay').onclick=()=>{audioOn();if($('sPlay').textContent!=='Resume')sReset();$('sOv').hidden=true;SN.on=true;SN.last=0;sDraw();requestAnimationFrame(sTick)};
-document.querySelector('.spad').addEventListener('pointerdown',e=>{const b=e.target.closest('[data-d]');if(b){e.preventDefault();sTurn(b.dataset.d)}});
+document.querySelector('.spad').addEventListener('pointerdown',e=>{const b=e.target.closest('[data-d]');if(b){e.preventDefault();sTurn(b.dataset.d);sfx.tap()}});
 let sTs=null;$('sCv').addEventListener('touchstart',e=>{sTs=e.touches[0]},{passive:true});
 $('sCv').addEventListener('touchend',e=>{if(!sTs)return;const t=e.changedTouches[0],dx=t.clientX-sTs.clientX,dy=t.clientY-sTs.clientY;if(Math.max(Math.abs(dx),Math.abs(dy))>18)sTurn(Math.abs(dx)>Math.abs(dy)?(dx>0?'r':'l'):(dy>0?'d':'u'));sTs=null});
-document.addEventListener('keydown',e=>{if(cur!=='a-snake')return;const d={ArrowUp:'u',ArrowDown:'d',ArrowLeft:'l',ArrowRight:'r'}[e.key];if(d){e.preventDefault();sTurn(d)}});
+document.addEventListener('keydown',e=>{if(cur!=='a-snake')return;const d={ArrowUp:'u',ArrowDown:'d',ArrowLeft:'l',ArrowRight:'r'}[e.key];if(d){e.preventDefault();sTurn(d);const b=document.querySelector('.spad [data-d='+d+']');b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),120)}});
 
 function audioOn(){if(AC){AC.resume&&AC.resume();return}try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}
 
@@ -815,18 +868,21 @@ let objT=0;
 let thT=0;
 function showThought(){const o=$('thT').innerHTML;if(!o)return;$('thought').classList.add('on');$('thBtn').classList.remove('on');clearTimeout(thT);thT=setTimeout(hideThought,15000)}
 function hideThought(){$('thought').classList.remove('on');clearTimeout(thT);if($('thT').innerHTML&&S.unlocked)$('thBtn').classList.add('on')}
-function setObjective(flash=true){const o=OBJ.find(x=>x[0]())[1];const ch=$('thT').innerHTML!==o;$('thT').innerHTML=o;
+function marks(){document.querySelectorAll('.tapme').forEach(e=>e.classList.remove('tapme','tapme-f'));const add=(id,f)=>{const e=$(id);if(e){e.classList.add('tapme');if(f)e.classList.add('tapme-f')}};
+ if(S.unlocked&&!S.storySeen)add('gStory');else if(S.mapSeen&&!S.adFound){const b=document.querySelector('#sugg [data-q="2"]');if(b)b.classList.add('tapme','tapme-f')}else if(S.ordered&&!S.gameDone){add('subAlert',true)}}
+function setObjective(flash=true){marks();const o=OBJ.find(x=>x[0]())[1];const ch=$('thT').innerHTML!==o;$('thT').innerHTML=o;
  document.querySelectorAll('.app-i').forEach(a=>a.classList.remove('pulse'));const k=!S.unlocked?null:!S.photo?'cam':!S.storySeen?'scrollr':!S.mapSeen?'maps':!S.adFound?'scrollr':!S.ordered?'kemble':!S.gameDone?'set':null;if(k&&$('i-'+k))$('i-'+k).classList.add('pulse');
  if(!o){hideThought();$('thBtn').classList.remove('on');return}if(flash&&ch)setTimeout(showThought,bBusy?1500:400)}
 $('thX').onclick=()=>{sfx.tap();hideThought()};$('thBtn').onclick=()=>{sfx.tap();showThought()};
 
 /* banner notifications */
-let bq=[],bBusy=false,bTap=null;
+let bq=[],bBusy=false,bTap=null,bTimer=0;
 function notify(k,title,text,tap){bq.push([k,title,text,tap]);if(!bBusy)nextBanner()}
 function nextBanner(){const n=bq.shift();if(!n){bBusy=false;return}bBusy=true;const [k,t,x,tap]=n;
  $('bIc').outerHTML='<span class="ic" id="bIc" style="background:'+IC[k][0]+'">'+IC[k][1]+'</span>';$('bT').textContent=t;$('bX').textContent=x;bTap=tap;
- $('banner').classList.add('on');sfx.note();setTimeout(()=>{$('banner').classList.remove('on');setTimeout(nextBanner,450)},reduce?4000:6000)}
-$('banner').onclick=()=>{$('banner').classList.remove('on');if(bTap)bTap()};
+ $('bGo').style.display=tap?'':'none';$('banner').classList.add('on');sfx.note();clearTimeout(bTimer);bTimer=setTimeout(bHide,16000)}
+function bHide(){clearTimeout(bTimer);if(!$('banner').classList.contains('on'))return;$('banner').classList.remove('on');setTimeout(nextBanner,450)}
+$('banner').onclick=e=>{const t=bTap;bTap=null;bHide();if(!e.target.closest('#bCl')&&t)t()};
 
 /* LOCK + passcode */
 const lockNotes=[['scrollr','Scrollr','gwendolyn posted a story'],['msgs','Gwendolyn','Can we talk tomorrow? It’s not what you think. x'],['bank','SplitPay','You saved £4.20 with a promo code today!']];
@@ -856,7 +912,21 @@ $('vClose').onclick=closeStory;
 $('meBtn').onclick=()=>{sfx.tap();$('prof').classList.add('on');$('prof').scrollTop=0};$('profClose').onclick=()=>$('prof').classList.remove('on');
 $('heart').onclick=()=>{if(liked)return;liked=true;clearTimeout(vT);vT=setTimeout(closeStory,4000);$('hp').setAttribute('fill','#ff3b5c');$('hp').setAttribute('stroke','#ff3b5c');sfx.pop();
  setTimeout(()=>{$('crack').setAttribute('opacity','1');$('heart').classList.add('shake');$('vcap').textContent='Peter liked this. Peter did not like this.';sfx.buzz()},700)};
-document.querySelectorAll('.story[data-joke]').forEach(b=>b.onclick=()=>{$('sres').textContent=b.dataset.joke;sfx.pop()});
+const OTHER={
+ a:{name:'archie.g',ava:'<img src="a/archie.webp" alt="">',bg:'#7a5af8',ago:'1h',
+  body:'<div style="position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 20%,#3b2f7a,#0b0a14)"></div><div style="position:relative;display:grid;justify-items:center;gap:14px;text-align:center;padding:20px"><span style="font:800 13px DM Sans,sans-serif;letter-spacing:.2em;color:#c9b8ff">PHOTO 1 OF 14</span><svg viewBox="0 0 220 110" width="260"><path d="M14 78c0-12 6-18 22-21l32-22c8-5 16-7 28-7h40c12 0 20 4 28 12l16 16c16 2 26 8 26 22v6H14z" fill="#e83a5f"/><path d="M74 38l22-4h36l18 18H62z" fill="#a8d8ff" opacity=".9"/><circle cx="58" cy="86" r="17" fill="#111"/><circle cx="58" cy="86" r="7" fill="#999"/><circle cx="166" cy="86" r="17" fill="#111"/><circle cx="166" cy="86" r="7" fill="#999"/><path d="M196 66h10M12 70h8" stroke="#ffd36e" stroke-width="5" stroke-linecap="round"/></svg><b style="font:800 30px DM Sans,sans-serif;color:#fff">new baby 🏎️💨</b><span style="color:#cfc6f5">(it’s a 2009 hatchback)</span></div>',
+  think:'Archie’s car. Again. Fourteen photos of it. <b>This is not the story I need.</b> I need to see <b>Gwendolyn’s</b>.',
+  after:'Archie’s car. Fourteen photos. Peter skips all fourteen.'},
+ c:{name:'clamages',ava:'C',bg:'#2bb3a8',ago:'4h',
+  body:'<div style="position:absolute;inset:0;background:#e7f6f2"></div><div style="position:relative;display:grid;justify-items:center;gap:14px;text-align:center;padding:20px;color:#0f5f56"><span style="font:800 13px DM Sans,sans-serif;letter-spacing:.2em">CLAMAGES BOOKSHOP</span><svg viewBox="0 0 160 120" width="200"><rect x="20" y="84" width="120" height="22" rx="3" fill="#ff7a59"/><rect x="30" y="62" width="104" height="22" rx="3" fill="#2bb3a8"/><rect x="24" y="40" width="112" height="22" rx="3" fill="#ffd36e"/><rect x="36" y="18" width="92" height="22" rx="3" fill="#7a5af8"/><path d="M40 29h40M34 51h60M42 73h50M30 95h70" stroke="#fff" stroke-width="3" opacity=".7"/></svg><b style="font:800 34px Fraunces,Georgia,serif;line-height:1.05">3 for 2 on all paperbacks</b><span>Senior sales assistant on duty: <b>Peter</b> 📚</span></div>',
+  think:'Our own shop’s ad. I work there. <b>Not the story I need.</b> I need to see <b>Gwendolyn’s</b>.',
+  after:'Clamages: 3 for 2 on all paperbacks. Peter screenshots it, out of habit.'}};
+function openOther(k){const o=OTHER[k];sfx.tap();$('v2ava').style.background=o.bg;$('v2ava').innerHTML=o.ava;$('v2name').textContent=o.name;$('v2ago').textContent=o.ago;$('v2body').innerHTML=o.body;
+ const need=!S.storySeen;$('v2think').innerHTML='<span>💭 '+(need?o.think:o.after)+'</span>'+(need?'<button class="btn" id="v2go">Watch Gwendolyn’s story ›</button>':'');
+ $('v2think').style.display='none';$('viewer2').classList.add('on');clearTimeout(vT);vT=setTimeout(()=>{$('v2think').style.display='grid';sfx.pop()},900);
+ const go=$('v2go');if(go)go.onclick=()=>{closeOther();$('gStory').onclick()};document.querySelector('.story#'+(k==='a'?'aStory':'cStory')+' i').classList.add('seen')}
+function closeOther(){$('viewer2').classList.remove('on');clearTimeout(vT)}
+$('aStory').onclick=()=>openOther('a');$('cStory').onclick=()=>openOther('c');$('v2Close').onclick=closeOther;
 const answers=['No results for “assassins near me”. Did you mean: <b>assistants</b> near me?','Showing results for “how to get rid of <b>someone’s ex</b>”: 10 dating tips.','1 sponsored result. The old firm has been waiting for him.'];
 $('sugg').onclick=e=>{const b=e.target.closest('button');if(!b)return;const q=+b.dataset.q;$('sq').textContent=b.textContent;$('sq').style.color='var(--ink)';$('sres').innerHTML=answers[q];sfx.pop();
  if(q===2){$('ad').classList.add('on');if(!S.adFound){S.adFound=true;setTime('23:46');setObjective()}$('ad').scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'})}};
@@ -923,7 +993,7 @@ $('agree').onchange=e=>{$('buy').disabled=!e.target.checked||S.ordered};
 $('buy').onclick=()=>{if(!sel.has('all'))$('upsell').classList.add('on');else order()};
 $('upg').onclick=()=>{sel.add('all');renderCart();$('upsell').classList.remove('on');order()};
 $('noUpg').onclick=()=>{$('upsell').classList.remove('on');order()};
-function order(){S.ordered=true;courierT0=performance.now();badge('maps',1);sfx.cash();$('buy').textContent='Done ✓';$('buy').disabled=true;setTime('23:55');const r=calc();
+function order(){S.ordered=true;setTimeout(refreshSubs,0);courierT0=performance.now();badge('maps',1);sfx.cash();$('buy').textContent='Done ✓';$('buy').disabled=true;setTime('23:55');const r=calc();
  $('subsN').textContent=(r.all?'Everyone (free)':'Kemble Plus')+' ›';badge('set',1);
  $('lockState').textContent='Unlocked remotely';$('partner').textContent='Kemble & Co. (clause 9.9)';badge('house',1);
  txs.unshift(['Kemble & Co. · '+(r.all?'Everyone plan':r.n+' person(s)'),'−'+gbp(r.total)]);renderTx();badge('bank',1);
@@ -1043,27 +1113,37 @@ document.querySelectorAll('.body').forEach(b=>b.addEventListener('scroll',hideTi
 
 /* SETTINGS + GAME */
 $('subs').onclick=()=>{sfx.tap();$('sMain').style.display='none';$('sGame').style.display='';$('sBack').style.display='';$('sTitle').textContent='Subscriptions';if(!S.ordered){$('gbody').innerHTML='<h3>No subscriptions yet.</h3><p>Peter hasn’t bought anything tonight. Yet.</p>';return}if(!gRunning&&!S.gameDone)gIntro()};
+$('subAlert').onclick=()=>$('subs').onclick();
+function refreshSubs(){const hot=S.ordered&&!S.gameDone;$('subs').classList.toggle('hot',hot);$('subAlert').hidden=!hot;$('subsN').textContent=hot?'Cancel ›':S.gameDone?'Kemble Everyone ›':'None ›';marks()}
+onOpen.set=()=>{refreshSubs();if($('sGame').style.display!=='none'&&!gRunning)$('sBack').onclick()};
 $('sBack').onclick=()=>{$('sMain').style.display='';$('sGame').style.display='none';$('sBack').style.display='none';$('sTitle').textContent='Settings'};
 let gLevel=0,gTime=30,gTimer=null,gOver=false,gRunning=false;
 function setLvl(){[...$('lvl').children].forEach((d,i)=>d.classList.toggle('on',i<gLevel))}
 function gIntro(){gOver=false;gLevel=0;gTime=30;setLvl();$('gclock').textContent='0:30';
  $('gbody').innerHTML='<h3>Cancel the order in 30 seconds.</h3><p>In the story Peter has a good mind to phone Kemble back and call the whole thing off. Here he can try. Four screens stand in his way, each a trick real apps use.</p><button class="btn" id="gGo">Start</button>';
- $('gGo').onclick=()=>{gRunning=true;clearInterval(gTimer);gTimer=setInterval(()=>{gTime--;$('gclock').textContent='0:'+String(Math.max(0,gTime)).padStart(2,'0');setTime(gTime>15?'23:58':'23:59');if(gTime<=5)sfx.tap();if(gTime<=0)gEnd(false)},1000);lvl1()}}
+ $('gGo').onclick=()=>{gRunning=true;clearInterval(gTimer);bq=[];bHide();$('glol').classList.add('on');gTimer=setInterval(()=>{gTime--;$('glol').classList.toggle('fast',gTime<=10);$('gclock').textContent='0:'+String(Math.max(0,gTime)).padStart(2,'0');setTime(gTime>15?'23:58':'23:59');if(gTime<=5)sfx.tap();if(gTime<=0)gEnd(false)},1000);lvl1()}}
 function next(){gLevel++;setLvl();sfx.win();[lvl1,lvl2,lvl3,lvl4,()=>gEnd(true)][gLevel]()}
-function miss(t){$('gbody').classList.remove('shake');void $('gbody').offsetWidth;$('gbody').classList.add('shake');sfx.buzz();const m=$('gmsg');if(m&&t)m.textContent=t}
-function lvl1(){$('gbody').innerHTML='<h3>Manage your plan</h3><p class="small">Plan: Everyone (incl. you) · renews monthly</p><button class="btn" id="k1">Keep my amazing plan</button><button class="btn" id="k2" style="background:#7a5af8">Upgrade to Everyone+ (aliens included)</button><button class="btn" id="k3" style="background:#2fd39a">Get 1 month free!</button><p class="small" id="gmsg">Hint: apps hide what they don’t want you to tap.</p><button class="tiny" id="cx">cancel subscription</button>';
- ['k1','k2','k3'].forEach(k=>$(k).onclick=()=>miss('Nope. That just made it worse.'));$('cx').onclick=next}
-function lvl2(){$('gbody').innerHTML='<h3>Are you sure you want to leave?</h3><p>Kemble will be very sad. He has a family. (He doesn’t. He’s an AI.)</p><div style="display:grid;gap:10px" id="pair"><button class="btn" id="stay">No, I love saving money!</button><button class="btn dark" id="go">Yes, I hate bargains</button></div><p class="small" id="gmsg">Read the buttons carefully.</p>';
- let sw=0;$('stay').onclick=()=>miss('That was “stay”. Read slowly, Peter.');$('go').onclick=next;$('go').onpointerenter=()=>{if(sw<2){sw++;$('pair').insertBefore($('go'),$('stay'))}}}
-function lvl3(){$('gbody').innerHTML='<h3>Final step: tap Cancel</h3><p class="small" id="gmsg">It’s shy. Catch it.</p><button class="run" id="run" style="left:30%;top:150px">Cancel order</button>';
+let gHelp=0;
+function help(id,ms){clearTimeout(gHelp);gHelp=setTimeout(()=>{const e=$(id);if(e&&!gOver)e.classList.add('glow')},ms)}
+const NOPE=['✗ Nothing happened','✗ Didn’t work','✗ Nope','✗ That’s a trap','✗ Still subscribed'];let nopeN=0;
+function miss(t,btn){sfx.buzz();const m=$('gmsg');if(m&&t){m.textContent=t;m.classList.remove('shake');void m.offsetWidth;m.classList.add('shake')}
+ if(btn){btn.classList.remove('nope');void btn.offsetWidth;btn.classList.add('nope');const g=$('gbody'),gr=g.getBoundingClientRect(),br=btn.getBoundingClientRect(),f=document.createElement('span');f.className='ftag';f.textContent=NOPE[nopeN++%NOPE.length];f.style.left=(br.left-gr.left+br.width/2)+'px';f.style.top=(br.top-gr.top-8)+'px';g.appendChild(f);setTimeout(()=>f.remove(),1150)}
+ else{$('gbody').classList.remove('shake');void $('gbody').offsetWidth;$('gbody').classList.add('shake')}}
+function lvl1(){$('gbody').innerHTML='<div class="ggoal">🎯 Find the real “cancel” button</div><h3>Manage your plan</h3><p class="small">Plan: Everyone (incl. you) · renews monthly</p><button class="btn" id="k1">Keep my amazing plan</button><button class="btn" id="k2" style="background:#7a5af8">Upgrade to Everyone+ (aliens included)</button><button class="btn" id="k3" style="background:#2fd39a">Get 1 month free!</button><p class="small" id="gmsg">Hint: apps hide what they don’t want you to tap.</p><button class="tiny" id="cx">cancel subscription</button>';
+ ['k1','k2','k3'].forEach(k=>$(k).onclick=e=>miss(['Nope. That just kept the plan.','Nope. Now it’s even bigger.','Nope. One more free month of being on the list.'][+k[1]-1],e.currentTarget));$('cx').onclick=next;help('cx',6000)}
+function lvl2(){$('gbody').innerHTML='<div class="ggoal">🎯 Tap the button that LEAVES</div><h3>Are you sure you want to leave?</h3><p>Kemble will be very sad. He has a family. (He doesn’t. He’s an AI.)</p><div style="display:grid;gap:10px" id="pair"><button class="btn" id="stay">No, I love saving money!</button><button class="btn dark" id="go">Yes, I hate bargains</button></div><p class="small" id="gmsg">Read the buttons carefully.</p>';
+ let sw=0;$('stay').onclick=e=>miss('That was “stay”. Read slowly, Peter.',e.currentTarget);$('go').onclick=next;help('go',6000);$('go').onpointerenter=()=>{if(sw<2){sw++;$('pair').insertBefore($('go'),$('stay'))}}}
+function lvl3(){clearTimeout(gHelp);$('gbody').innerHTML='<div class="ggoal">🎯 Catch the running button</div><h3>Final step: tap Cancel</h3><p class="small" id="gmsg">It’s shy. Catch it.</p><button class="run" id="run" style="left:30%;top:150px">Cancel order</button>';
  let d=0;const run=$('run'),body=$('gbody');
  const dodge=e=>{d++;e.preventDefault();const W=body.clientWidth-run.offsetWidth-10,H=Math.max(200,body.clientHeight-run.offsetHeight-10);run.style.left=Math.max(10,Math.random()*W)+'px';run.style.top=Math.max(100,Math.random()*H)+'px';$('gmsg').textContent=['Too slow!','Almost!','Missed!','It’s getting tired…','OK, one more…'][d-1];sfx.pop();if(d>=5)run.textContent='Cancel order (fine…)'};
  run.addEventListener('pointerdown',e=>{if(d<5)dodge(e);else next()});run.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&d<5)dodge(e)});run.addEventListener('keydown',e=>{if(e.key==='Enter')next()})}
 function lvl4(){const fig='<svg viewBox="0 0 20 20"><circle cx="10" cy="6" r="4" fill="#555"/><path d="M2 20c0-6 4-9 8-9s8 3 8 9z" fill="#555"/></svg>';
- $('gbody').innerHTML='<h3>Select all squares with people you want to keep alive</h3><div class="cap9" id="cap9">'+Array.from({length:9},(_,i)=>'<button data-i="'+i+'" aria-label="Peter Pinter, photo '+(i+1)+'"><img src="a/peter_ava.webp" alt="" style="transform:'+['none','scaleX(-1)','rotate(-6deg) scale(1.25)','scale(1.25)','scaleX(-1) rotate(5deg) scale(1.22)','none','scale(1.15) translateY(6%)','scaleX(-1) scale(1.1)','rotate(4deg) scale(1.2)'][i]+'"></button>').join('')+'</div><button class="btn" id="verify">Verify</button><p class="small" id="gmsg">Choose carefully.</p>';
+ $('gbody').innerHTML='<div class="ggoal">🎯 Tap squares, then Verify</div><h3>Select all squares with people you want to keep alive</h3><div class="cap9" id="cap9">'+Array.from({length:9},(_,i)=>'<button data-i="'+i+'" aria-label="Peter Pinter, photo '+(i+1)+'"><img src="a/peter_ava.webp" alt="" style="transform:'+['none','scaleX(-1)','rotate(-6deg) scale(1.25)','scale(1.25)','scaleX(-1) rotate(5deg) scale(1.22)','none','scale(1.15) translateY(6%)','scaleX(-1) scale(1.1)','rotate(4deg) scale(1.2)'][i]+'"></button>').join('')+'</div><button class="btn" id="verify">Verify</button><p class="small" id="gmsg">Choose carefully.</p>';
  $('cap9').onclick=e=>{const b=e.target.closest('button');if(b){b.classList.toggle('on');sfx.tap()}};let t=0;
- $('verify').onclick=()=>{const n=$('cap9').querySelectorAll('.on').length;t++;if(n<9&&t<3)miss(n===0?'You selected nobody. Not even Peter. Interesting.':'They are all Peter. All 9 or none.');else next()}}
-function gEnd(won){if(gOver)return;gOver=true;gRunning=false;clearInterval(gTimer);S.gameDone=true;setTime('23:59');const used=30-gTime;badge('set',0);
+ $('verify').onclick=()=>{const n=$('cap9').querySelectorAll('.on').length;t++;if(n<9&&t<3)miss(n===0?'You selected nobody. Not even Peter. Interesting.':'They are all Peter. All 9 or none.',$('verify'));else next()}
+ $('verify').addEventListener('click',()=>{if(gLevel===3)$('cap9').querySelectorAll('button:not(.on)').forEach(b=>b.classList.add('glow'))});
+ $('cap9').addEventListener('click',e=>{const b=e.target.closest('button');if(b)b.classList.remove('glow')})}
+function gEnd(won){if(gOver)return;gOver=true;gRunning=false;clearInterval(gTimer);clearTimeout(gHelp);$('glol').classList.remove('on','fast');refreshSubs();S.gameDone=true;setTime('23:59');const used=30-gTime;badge('set',0);
  $('gbody').innerHTML='<div class="result">'+(won?'<p class="s">'+used+' s</p><h3>Cancellation requested ✓</h3><p>Processing time: <b>5–7 business days</b>.<br>Your order arrives: <b>tonight. Now.</b></p><p class="small">Too late, Peter. The courier is already outside.</p>':'<p class="s">0:00</p><h3>Time’s up.</h3><p>Don’t worry. Nobody has ever cancelled. Not once.</p><p class="small">The courier is already outside.</p>')+'</div>';
  setTimeout(doorbell,reduce?1500:4500)}
 
