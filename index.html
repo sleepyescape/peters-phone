@@ -317,6 +317,9 @@ img{max-width:100%;display:block}
 .cap9 button{aspect-ratio:1;border:0;border-radius:10px;background:#e9e9ef;display:grid;place-items:center}
 .cap9 button.on{outline:3px solid var(--pink)}
 .cap9 svg{width:55%}
+.cap9 button{overflow:hidden;padding:0;position:relative}
+.cap9 img{width:100%;height:100%;object-fit:cover;display:block}
+.cap9 button.on::after{content:"✓";position:absolute;right:5px;top:5px;width:22px;height:22px;border-radius:50%;background:var(--pink);color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center}
 .result{text-align:center;display:grid;gap:10px;justify-items:center}
 .result .s{font:900 54px Fraunces,serif;color:var(--pink)}
 /* project */
@@ -1001,9 +1004,9 @@ function lvl3(){$('gbody').innerHTML='<h3>Final step: tap Cancel</h3><p class="s
  const dodge=e=>{d++;e.preventDefault();const W=body.clientWidth-run.offsetWidth-10,H=Math.max(200,body.clientHeight-run.offsetHeight-10);run.style.left=Math.max(10,Math.random()*W)+'px';run.style.top=Math.max(100,Math.random()*H)+'px';$('gmsg').textContent=['Too slow!','Almost!','Missed!','It’s getting tired…','OK, one more…'][d-1];sfx.pop();if(d>=5)run.textContent='Cancel order (fine…)'};
  run.addEventListener('pointerdown',e=>{if(d<5)dodge(e);else next()});run.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&d<5)dodge(e)});run.addEventListener('keydown',e=>{if(e.key==='Enter')next()})}
 function lvl4(){const fig='<svg viewBox="0 0 20 20"><circle cx="10" cy="6" r="4" fill="#555"/><path d="M2 20c0-6 4-9 8-9s8 3 8 9z" fill="#555"/></svg>';
- $('gbody').innerHTML='<h3>Select all squares with people you want to keep alive</h3><div class="cap9" id="cap9">'+Array.from({length:9},(_,i)=>'<button data-i="'+i+'" aria-label="Person '+(i+1)+'">'+fig+'</button>').join('')+'</div><button class="btn" id="verify">Verify</button><p class="small" id="gmsg">Choose carefully.</p>';
+ $('gbody').innerHTML='<h3>Select all squares with people you want to keep alive</h3><div class="cap9" id="cap9">'+Array.from({length:9},(_,i)=>'<button data-i="'+i+'" aria-label="Peter Pinter, photo '+(i+1)+'"><img src="a/peter_ava.webp" alt="" style="transform:'+['none','scaleX(-1)','rotate(-6deg) scale(1.25)','scale(1.25)','scaleX(-1) rotate(5deg) scale(1.22)','none','scale(1.15) translateY(6%)','scaleX(-1) scale(1.1)','rotate(4deg) scale(1.2)'][i]+'"></button>').join('')+'</div><button class="btn" id="verify">Verify</button><p class="small" id="gmsg">Choose carefully.</p>';
  $('cap9').onclick=e=>{const b=e.target.closest('button');if(b){b.classList.toggle('on');sfx.tap()}};let t=0;
- $('verify').onclick=()=>{const n=$('cap9').querySelectorAll('.on').length;t++;if(n<9&&t<3)miss(n===0?'You selected nobody. Interesting.':'Everyone is a bundle. All 9 or none.');else next()}}
+ $('verify').onclick=()=>{const n=$('cap9').querySelectorAll('.on').length;t++;if(n<9&&t<3)miss(n===0?'You selected nobody. Not even Peter. Interesting.':'They are all Peter. All 9 or none.');else next()}}
 function gEnd(won){if(gOver)return;gOver=true;gRunning=false;clearInterval(gTimer);S.gameDone=true;setTime('23:59');const used=30-gTime;badge('set',0);
  $('gbody').innerHTML='<div class="result">'+(won?'<p class="s">'+used+' s</p><h3>Cancellation requested ✓</h3><p>Processing time: <b>5–7 business days</b>.<br>Your order arrives: <b>tonight. Now.</b></p><p class="small">Too late, Peter. The courier is already outside.</p>':'<p class="s">0:00</p><h3>Time’s up.</h3><p>Don’t worry. Nobody has ever cancelled. Not once.</p><p class="small">The courier is already outside.</p>')+'</div>';
  setTimeout(doorbell,reduce?1500:4500)}
