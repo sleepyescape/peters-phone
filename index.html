@@ -142,6 +142,33 @@ img{max-width:100%;display:block}
 .glol+.gclock{margin-left:6px}
 @keyframes lol{0%,100%{transform:rotate(-14deg) scale(1)}25%{transform:rotate(0) scale(1.18) translateY(-2px)}50%{transform:rotate(14deg) scale(1)}75%{transform:rotate(0) scale(1.12) translateY(-1px)}}
 @media (prefers-reduced-motion:reduce){.glol,.tapme,.tapme-f::after,.bgo,.glow{animation:none!important}}
+
+/* v13 */
+.yt{position:absolute;inset:0;background:#fff;display:flex;flex-direction:column}
+.ytbar{height:3px;background:#eee;position:relative;overflow:hidden}.ytbar i{position:absolute;left:0;top:0;bottom:0;width:0;background:#ff0033}
+.yttop{display:flex;align-items:center;gap:8px;padding:10px 16px;font:800 19px "DM Sans",sans-serif;letter-spacing:-.02em}
+.yttop svg{width:30px;height:21px}
+.ytsk{padding:0 16px;display:grid;gap:18px}
+.ytsk div{display:grid;gap:8px}
+.ytsk i,.ytsk b{display:block;border-radius:10px;background:linear-gradient(90deg,#eee 0,#f7f7f7 40%,#eee 80%);background-size:300% 100%;animation:shim 1.2s linear infinite}
+.ytsk i{aspect-ratio:16/9}.ytsk b{height:12px;width:80%}.ytsk b+b{width:50%}
+@keyframes shim{from{background-position:100% 0}to{background-position:-100% 0}}
+.yterr{position:absolute;inset:0;background:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;gap:14px}
+.yterr.on{display:flex}
+.yterr svg{width:190px;animation:ytw 2.4s ease-in-out infinite}
+@keyframes ytw{50%{transform:rotate(-3deg) translateY(-4px)}}
+.yterr h3{font:800 26px "DM Sans",sans-serif;margin:0;color:#111}
+.yterr p{margin:0;color:#606060;font-size:15px;line-height:1.45}
+.yterr code{background:#f2f2f2;border-radius:6px;padding:2px 6px;font-size:13px}
+.ytbtn{border:0;background:#0f0f0f;color:#fff;border-radius:999px;padding:11px 20px;font-weight:700;font-size:15px}
+.tcmeter{position:sticky;bottom:-10px;margin:0 -12px -10px;padding:6px 12px;background:#fafafcee;border-top:1px solid var(--line);font-size:11.5px;color:#9a9aa3;display:flex;justify-content:space-between}
+.tc.long{height:220px}
+.nudge2{animation:nudge2 2.2s ease-in-out infinite}
+@keyframes nudge2{0%,60%,100%{box-shadow:0 0 0 0 #ff4d8d00}75%{box-shadow:0 0 0 5px #ff4d8d33;border-color:var(--pink)}}
+.toolate{font:900 34px/1 "DM Sans",sans-serif;color:#fff;background:var(--red);border-radius:14px;padding:14px 12px;text-align:center;letter-spacing:.02em;transform:rotate(-3deg);box-shadow:0 10px 26px #ff3b3066;animation:stamp .55s cubic-bezier(.2,1.6,.4,1) both,tl 1.4s ease-in-out .6s infinite}
+@keyframes stamp{from{transform:scale(2.4) rotate(-12deg);opacity:0}to{transform:scale(1) rotate(-3deg);opacity:1}}
+@keyframes tl{50%{transform:scale(1.05) rotate(-3deg)}}
+.banner.drag{transition:none}
 .thought{position:absolute;left:12px;right:12px;bottom:calc(62px + env(safe-area-inset-bottom));z-index:44;background:#fff;color:#16181d;border-radius:18px;padding:12px 12px 12px 14px;box-shadow:0 10px 30px #0006;display:flex;gap:10px;align-items:center;font-size:15px;line-height:1.35;transform:translateY(20px);opacity:0;pointer-events:none;transition:.35s}
 .thought.on{transform:none;opacity:1;pointer-events:auto}
 .thought b{color:var(--pink)}
@@ -301,7 +328,7 @@ img{max-width:100%;display:block}
 .tc .hl{background:#fff36b;color:#111;border-radius:4px;box-shadow:0 0 0 3px #fff36b}
 .tools{display:flex;gap:8px;flex-wrap:wrap}
 .tools button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;min-height:40px;font-size:14px}
-.agree{display:flex;gap:10px;align-items:center;font-size:15px}
+.agree{display:flex;gap:10px;align-items:center;font-size:15px;border:1px solid transparent;border-radius:12px;padding:6px 8px;margin:-6px -8px}
 .agree input{width:24px;height:24px;accent-color:var(--pink);flex:none}
 .bnpl b{background:#e8fbf3;color:#139a6c;border-radius:8px;padding:2px 8px;white-space:nowrap}
 .sheet{position:absolute;inset:0;background:#0008;display:none;align-items:flex-end;z-index:35}
@@ -453,7 +480,7 @@ img{max-width:100%;display:block}
   <div class="device" id="dev">
     <div class="status"><span id="time">23:41</span><span class="bat">12% <i></i></span></div>
     <button class="island" id="island" aria-live="polite"><span id="obj"></span></button>
-    <button class="banner" id="banner"><span class="ic" id="bIc"></span><span><b><span id="bT"></span><small>now</small></b><span id="bX"></span><br><em class="bgo" id="bGo">Tap to open ›</em></span><span class="bcl" id="bCl" role="button" aria-label="Dismiss">×</span></button>
+    <button class="banner" id="banner"><span class="ic" id="bIc"></span><span><b><span id="bT"></span><small>now</small></b><span id="bX"></span><br><em class="bgo" id="bGo">Tap to open ›</em><small style="display:block;color:#8e8e93;font-size:11px;margin-top:3px">swipe up to dismiss</small></span><span class="bcl" id="bCl" role="button" aria-label="Dismiss">×</span></button>
     <div class="tip" id="tip" role="tooltip"></div>
 
     <!-- LOCK -->
@@ -554,7 +581,7 @@ img{max-width:100%;display:block}
         <div class="kpane" id="k-pay"><div class="sec">
           <div class="row big"><span>To pay</span><b id="payTotal">£500</b></div>
           <div class="small"><span class="bnpl"><b>SplitPay</b></span> <span id="split">or 4 × £125.00</span></div>
-          <div class="tc" id="tc" tabindex="0" aria-label="Terms and conditions">
+          <div class="tc long" id="tc" tabindex="0" aria-label="Terms and conditions">
             <p><b>Terms of Service, Kemble &amp; Co.</b></p>
             <p>1.1 By breathing near this app you agree to these Terms, as updated from time to time without notice.</p>
             <p>4.2 Removals are final. Refunds are not available. Neither are the removed.</p>
@@ -565,6 +592,7 @@ img{max-width:100%;display:block}
             <p>31.4 Your rating may be used in our advertising, whatever you rate.</p>
             <p id="c47">47.3 The free “Everyone” plan covers all registered users of the Service, <b>including the Account Holder</b>. We always have to be asked: tapping “Get” counts as asking.</p>
             <p>52.0 Questions? Our assistant is available 24/7 🙂</p>
+            <div class="tcmeter"><span id="tcPct">0% read</span><span id="tcLeft"></span></div>
           </div>
           <div class="tools"><button id="tldr">Too long; didn't read</button><button id="zoom">Read clause 47.3</button></div>
           <label class="agree"><input type="checkbox" id="agree"> I have read and agree to the Terms</label>
@@ -645,13 +673,32 @@ img{max-width:100%;display:block}
       </div></div>
     </section>
 
+    <!-- YOUTUBE -->
+    <section class="scr app" id="a-yt">
+      <div class="ah"><h2>YouTube</h2></div>
+      <div class="body" style="top:calc(103px + env(safe-area-inset-top));padding:0">
+        <div class="yt">
+          <div class="ytbar"><i id="ytBar"></i></div>
+          <div class="yttop"><svg viewBox="0 0 30 21"><rect width="30" height="21" rx="6" fill="#ff0033"/><path d="M12 6l8 4.5-8 4.5z" fill="#fff"/></svg>YouTube</div>
+          <div class="ytsk"><div><i></i><b></b><b></b></div><div><i></i><b></b><b></b></div><div><i></i><b></b><b></b></div></div>
+          <div class="yterr" id="ytErr">
+            <svg viewBox="0 0 200 170" aria-hidden="true"><path d="M70 22l20 22M130 22l-20 22" stroke="#555" stroke-width="5" stroke-linecap="round"/><rect x="18" y="42" width="164" height="112" rx="22" fill="#e9e9ee" stroke="#555" stroke-width="5"/><rect x="34" y="56" width="132" height="84" rx="14" fill="#fff" stroke="#555" stroke-width="4"/><path d="M62 82l16 10M78 82l-16 10M122 82l16 10M138 82l-16 10" stroke="#333" stroke-width="5" stroke-linecap="round"/><path d="M80 124c10-12 30-12 40 0" fill="none" stroke="#333" stroke-width="5" stroke-linecap="round"/><path d="M140 100c0 8 6 12 6 18a6 6 0 0 1-12 0c0-6 6-10 6-18z" fill="#6cc4ff"/></svg>
+            <h3>How awful!</h3>
+            <p><b>Peter got caught for using a VPN.</b><br>This content isn’t available in your region (Peter’s sofa).</p>
+            <p><code>Error 451 · Kemble &amp; Co. parental controls</code></p>
+            <button class="ytbtn" id="ytRetry">Try again</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- SNAKE -->
     <section class="scr app" id="a-snake">
       <div class="ah"><h2>Snake</h2><span class="sscore" id="sScore">0</span></div>
       <div class="body" style="top:calc(103px + env(safe-area-inset-top));background:#0e1116;color:#fff">
         <div class="snk">
           <canvas id="sCv" width="360" height="360" aria-label="Snake game"></canvas>
-          <div class="sov" id="sOv"><b id="sT">Peter Snake</b><span id="sM">Collect the rings. Don’t bite yourself.<br>Swipe or use the arrows.</span><button class="ibtn" id="sPlay">Play</button></div>
+          <div class="sov" id="sOv"><b id="sT">Peter Snake</b><span id="sM">Collect the rings. Walls are fine: you come out the other side.<br>Just don’t bite yourself.</span><button class="ibtn" id="sPlay">Play</button></div>
           <div class="spad"><button data-d="u" aria-label="Up"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button data-d="l" aria-label="Left"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button data-d="d" aria-label="Down"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button data-d="r" aria-label="Right"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
           <p class="small" style="color:#8a8f9c;text-align:center" id="sBest">Best: 0</p>
         </div>
@@ -793,7 +840,7 @@ function sDraw(){const cv=$('sCv'),g=cv.getContext('2d'),c=cv.width/SN.N;g.fillS
  if(sHead.complete)g.drawImage(sHead,hx*c+c/2-c*.62,hy*c+c/2-c*.62,c*1.24,c*1.24);g.restore()}
 function sTick(now){if(!SN.on)return;if(cur!=='a-snake'){SN.on=false;$('sOv').hidden=false;$('sT').textContent='Paused';$('sM').innerHTML='Score: '+SN.score;$('sPlay').textContent='Resume';return}
  if(now-SN.last>SN.step){SN.last=now;SN.dir=SN.next;const h=[SN.snake[0][0]+SN.dir[0],SN.snake[0][1]+SN.dir[1]];
-  if(h[0]<0||h[1]<0||h[0]>=SN.N||h[1]>=SN.N||SN.snake.some(c=>c[0]===h[0]&&c[1]===h[1]))return sOver();
+  h[0]=(h[0]+SN.N)%SN.N;h[1]=(h[1]+SN.N)%SN.N;if(SN.snake.slice(0,-1).some(c=>c[0]===h[0]&&c[1]===h[1]))return sOver();
   SN.snake.unshift(h);if(h[0]===SN.food[0]&&h[1]===SN.food[1]){SN.score++;$('sScore').textContent=SN.score;SN.step=Math.max(70,150-SN.score*4);sfx.cash();sFood()}else SN.snake.pop();sDraw()}
  requestAnimationFrame(sTick)}
 function sOver(){SN.on=false;sfx.buzz();if(SN.score>SN.best){SN.best=SN.score;try{localStorage.setItem('pp_snake',SN.best)}catch(e){}}$('sBest').textContent='Best: '+SN.best;
@@ -827,18 +874,19 @@ const IC={
  set:['#8e8e93','<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="none" stroke="#fff" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" stroke="#fff" stroke-width="2"/></svg>','Settings'],
  kemble:['#000','<img src="a/kicon.webp" alt="">','Kemble'],
  proj:['#1f2533','<svg viewBox="0 0 24 24"><text x="12" y="16.5" text-anchor="middle" font-family="Fraunces,serif" font-weight="900" font-size="12" fill="#ff4d8d">P6</text></svg>','Project'],
+ yt:['#ffffff','<svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="13" rx="4" fill="#ff0033"/><path d="M10 9.5l5.5 3-5.5 3z" fill="#fff"/></svg>','YouTube'],
  snake:['#16a34a','<svg viewBox="0 0 24 24"><path d="M5 17c0-3 3-3 5-3s5 0 5-3-3-3-5-3" fill="none" stroke="#bbf7d0" stroke-width="3.2" stroke-linecap="round"/><circle cx="10" cy="8" r="3.6" fill="#fde68a"/><circle cx="9" cy="7.4" r=".7" fill="#111"/><circle cx="11.2" cy="7.4" r=".7" fill="#111"/><circle cx="18.5" cy="17" r="2" fill="#ff4d8d"/></svg>','Snake'],
  cam:['#2b2d33','<svg viewBox="0 0 24 24"><path d="M4 8h3l1.6-2.2h6.8L17 8h3v11H4z" fill="#d9dbe0"/><circle cx="12" cy="13.3" r="3.6" fill="#2b2d33"/><circle cx="12" cy="13.3" r="2.2" fill="#6b7cff"/></svg>','Camera'],
  snd:['#3a3f4b','<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><path d="M16 9c1.5 1.6 1.5 4.4 0 6M18.5 6.5c3 3 3 8 0 11" stroke="#fff" stroke-width="1.8" fill="none"/></svg>','Sound']
 };
 const icon=(k,size)=>'<span class="ic" style="background:'+IC[k][0]+(size?';width:'+size+'px;height:'+size+'px':'')+'">'+IC[k][1]+'</span>';
-const homeApps=['scrollr','msgs','notes','a1984','maps','bank','lineage','house','cam','snake','set','kemble','proj','snd'];
+const homeApps=['scrollr','msgs','notes','a1984','maps','bank','lineage','house','cam','snake','yt','set','kemble','snd'];
 $('grid').innerHTML=homeApps.filter(k=>!['msgs','scrollr','set','notes'].includes(k)).map(k=>'<button class="app-i'+(k==='kemble'?' hidden':'')+'" data-app="'+k+'" id="i-'+k+'">'+icon(k)+'<span class="lb">'+IC[k][2]+'</span><b class="badge" id="b-'+k+'"></b></button>').join('');
 $('dock').innerHTML=['msgs','scrollr','notes','set'].map(k=>'<button class="app-i" data-app="'+k+'" id="i-'+k+'" aria-label="'+IC[k][2]+'">'+icon(k)+'<span class="lb">'+IC[k][2]+'</span><b class="badge" id="b-'+k+'"></b></button>').join('');
 function badge(k,n){const b=$('b-'+k);if(!b)return;b.textContent=n||'';b.classList.toggle('on',!!n)}
 
 /* screens */
-const appScr={snake:'a-snake',maps:'a-maps',scrollr:'a-scrollr',kemble:'a-kemble',msgs:'a-msgs',notes:'a-notes',a1984:'a-1984',bank:'a-bank',lineage:'a-lineage',house:'a-house',set:'a-set',proj:'a-proj'};
+const appScr={yt:'a-yt',snake:'a-snake',maps:'a-maps',scrollr:'a-scrollr',kemble:'a-kemble',msgs:'a-msgs',notes:'a-notes',a1984:'a-1984',bank:'a-bank',lineage:'a-lineage',house:'a-house',set:'a-set',proj:'a-proj'};
 let cur='lock';
 function show(id){document.querySelectorAll('.scr').forEach(s=>s.classList.remove('on','open'));const el=$(id);el.classList.add('on');if(id!=='lock'&&id!=='home')el.classList.add('open');cur=id;
  dev.classList.toggle('light',id.startsWith('a-')&&id!=='a-proj');$('homebar').classList.toggle('on',id!=='lock'&&id!=='home');dev.classList.toggle('onhome',id==='home'||id==='lock');$('island').classList.remove('on');hideTip()}
@@ -876,13 +924,23 @@ function setObjective(flash=true){marks();const o=OBJ.find(x=>x[0]())[1];const c
 $('thX').onclick=()=>{sfx.tap();hideThought()};$('thBtn').onclick=()=>{sfx.tap();showThought()};
 
 /* banner notifications */
-let bq=[],bBusy=false,bTap=null,bTimer=0;
+let bq=[],bBusy=false,bTap=null,bTimer=0,bSwiped=false;
 function notify(k,title,text,tap){bq.push([k,title,text,tap]);if(!bBusy)nextBanner()}
 function nextBanner(){const n=bq.shift();if(!n){bBusy=false;return}bBusy=true;const [k,t,x,tap]=n;
  $('bIc').outerHTML='<span class="ic" id="bIc" style="background:'+IC[k][0]+'">'+IC[k][1]+'</span>';$('bT').textContent=t;$('bX').textContent=x;bTap=tap;
  $('bGo').style.display=tap?'':'none';$('banner').classList.add('on');sfx.note();clearTimeout(bTimer);bTimer=setTimeout(bHide,16000)}
 function bHide(){clearTimeout(bTimer);if(!$('banner').classList.contains('on'))return;$('banner').classList.remove('on');setTimeout(nextBanner,450)}
-$('banner').onclick=e=>{const t=bTap;bTap=null;bHide();if(!e.target.closest('#bCl')&&t)t()};
+(()=>{const bn=$('banner');let sx=0,sy=0,dx=0,dy=0,down=false;
+ const st=(x,y)=>{down=true;sx=x;sy=y;dx=dy=0;bn.classList.add('drag')};
+ const mv=(x,y)=>{if(!down)return;dx=x-sx;dy=Math.min(0,y-sy);if(Math.abs(dx)>Math.abs(dy))dy=0;else dx=0;bn.style.transform='translate('+dx+'px,'+dy+'px)';bn.style.opacity=String(1-Math.min(.8,Math.max(Math.abs(dx)/260,-dy/120)))};
+ const en=()=>{if(!down)return;down=false;bn.classList.remove('drag');const gone=Math.abs(dx)>70||dy<-30;bn.style.opacity='';
+  if(gone){bSwiped=true;bn.style.transition='transform .25s,opacity .25s';bn.style.transform=dx?'translateX('+(dx>0?120:-120)+'%)':'translateY(-140%)';bn.style.opacity='0';setTimeout(()=>{bn.style.transition='';bn.style.transform='';bn.style.opacity='';bTap=null;bHide()},260)}
+  else{bn.style.transform='';if(Math.abs(dx)>8||dy<-8)bSwiped=true}};
+ bn.addEventListener('touchstart',e=>st(e.touches[0].clientX,e.touches[0].clientY),{passive:true});
+ bn.addEventListener('touchmove',e=>{mv(e.touches[0].clientX,e.touches[0].clientY);if(Math.abs(dx)>8||dy<-8)e.preventDefault()},{passive:false});
+ bn.addEventListener('touchend',en);bn.addEventListener('touchcancel',en);
+ bn.addEventListener('mousedown',e=>st(e.clientX,e.clientY));addEventListener('mousemove',e=>mv(e.clientX,e.clientY));addEventListener('mouseup',en)})();
+$('banner').onclick=e=>{if(bSwiped){bSwiped=false;return}const t=bTap;bTap=null;bHide();if(!e.target.closest('#bCl')&&t)t()};
 
 /* LOCK + passcode */
 const lockNotes=[['scrollr','Scrollr','gwendolyn posted a story'],['msgs','Gwendolyn','Can we talk tomorrow? It’s not what you think. x'],['bank','SplitPay','You saved £4.20 with a promo code today!']];
@@ -903,6 +961,8 @@ function afterPhoto(){if(S.photo)return;S.photo=true;setObjective();setTimeout((
 
 /* SCROLLR */
 const onOpen={};
+let ytT=0;function ytLoad(){clearTimeout(ytT);$('ytErr').classList.remove('on');const b=$('ytBar');b.style.transition='none';b.style.width='0';void b.offsetWidth;b.style.transition='width 9.6s cubic-bezier(.3,.6,.4,1)';b.style.width='92%';ytT=setTimeout(()=>{if(cur!=='a-yt')return;b.style.transition='width .2s';b.style.width='100%';$('ytErr').classList.add('on');sfx.buzz()},10000)}
+onOpen.yt=ytLoad;$('ytRetry').onclick=()=>{sfx.tap();ytLoad()};
 onOpen.snake=()=>{$('sBest').textContent='Best: '+SN.best;if(!SN.snake.length)sReset();sDraw()};
 
 let vT=0,liked=false;
@@ -987,9 +1047,16 @@ renderCart();
 $('toPay').onclick=()=>{$('ktabs').children[2].disabled=false;ktab('pay');sfx.tap()};
 let left=299;setInterval(()=>{left--;if(left<0)left=299;$('timer').textContent=left===299?'Deal extended!':'Deal ends 0'+Math.floor(left/60)+':'+String(left%60).padStart(2,'0')},1000);
 /* checkout */
-$('tldr').onclick=()=>{$('tc').innerHTML='<p><b>Summary:</b> you agree to everything. 🙂</p>';$('tc').style.height='60px';sfx.pop()};
-$('zoom').onclick=()=>{const c=$('c47');if(!c){$('zoom').textContent='Too late, you skipped it';return}c.classList.add('hl');$('tc').scrollTop=c.offsetTop-40;sfx.buzz()};
-$('agree').onchange=e=>{$('buy').disabled=!e.target.checked||S.ordered};
+(()=>{const A=['The Account Holder','Any person in the Account Holder’s contacts','The Service','Kemble &amp; Co. (“the Old Firm”)','Our partners','Your smart fridge','Any heir, assign or pet of the Account Holder'],
+ B=['may be updated','shall be deemed to have agreed','waives all rights','consents to be contacted','may be shared','is not responsible','will be renewed automatically','may be removed'],
+ C=['at any time and without notice','in any region, including yours','for quality and training purposes','for as long as we feel like it','unless the moon is visible','in perpetuity, throughout the universe','including on bank holidays','as described in clause 47.3'];
+ const tc=$('tc'),c47=$('c47'),first=tc.children[1];let n=0;const mk=(sec)=>{let h='';for(let i=0;i<34;i++){n++;const a=(n*7)%A.length,b=(n*5+3)%B.length,c=(n*11+1)%C.length;h+='<p>'+sec+'.'+(i+1)+' '+A[a]+' '+B[b]+' '+C[c]+'. '+(i%3===0?'For the avoidance of doubt, this clause applies even if it does not apply.':i%3===1?'See also clauses '+(sec+2)+'.'+(i+4)+' to '+(sec+9)+'.'+(i+7)+', and the appendix to the appendix.':'Nothing in this clause shall be read.')+'</p>'}return h};
+ first.insertAdjacentHTML('afterend',mk(2)+mk(5)+mk(13)+mk(21));c47.insertAdjacentHTML('afterend',mk(48)+mk(49));
+ const meter=()=>{if(!$('tcPct'))return;const t=$('tc');const m=t.scrollHeight-t.clientHeight;const pc=m>0?Math.min(100,Math.round(t.scrollTop/m*100)):100;$('tcPct').textContent=pc+'% read';$('tcLeft').textContent=pc>=100?'well done. nobody does that.':'about '+Math.max(1,Math.round((100-pc)*0.47))+' min left';if(t.scrollTop>140){$('tldr').classList.add('nudge2')}};
+ tc.addEventListener('scroll',meter,{passive:true});setTimeout(meter,0)})();
+$('tldr').onclick=()=>{$('tldr').classList.remove('nudge2');$('tc').innerHTML='<p><b>Summary:</b> you agree to everything. 🙂</p>';$('tc').style.height='60px';sfx.pop();$('agree').closest('.agree').classList.add('nudge2')};
+$('zoom').onclick=()=>{const c=$('c47');if(!c){$('zoom').innerHTML='<b style="color:var(--red)">TOO LATE, you skipped it 😬</b>';$('zoom').classList.remove('shake');void $('zoom').offsetWidth;$('zoom').classList.add('shake');sfx.buzz();return}c.classList.add('hl');$('tc').scrollTop=c.offsetTop-40;sfx.buzz()};
+$('agree').onchange=e=>{$('buy').disabled=!e.target.checked||S.ordered;$('agree').closest('.agree').classList.remove('nudge2');$('buy').classList.toggle('nudge2',e.target.checked&&!S.ordered)};
 $('buy').onclick=()=>{if(!sel.has('all'))$('upsell').classList.add('on');else order()};
 $('upg').onclick=()=>{sel.add('all');renderCart();$('upsell').classList.remove('on');order()};
 $('noUpg').onclick=()=>{$('upsell').classList.remove('on');order()};
@@ -1143,8 +1210,8 @@ function lvl4(){const fig='<svg viewBox="0 0 20 20"><circle cx="10" cy="6" r="4"
  $('verify').onclick=()=>{const n=$('cap9').querySelectorAll('.on').length;t++;if(n<9&&t<3)miss(n===0?'You selected nobody. Not even Peter. Interesting.':'They are all Peter. All 9 or none.',$('verify'));else next()}
  $('verify').addEventListener('click',()=>{if(gLevel===3)$('cap9').querySelectorAll('button:not(.on)').forEach(b=>b.classList.add('glow'))});
  $('cap9').addEventListener('click',e=>{const b=e.target.closest('button');if(b)b.classList.remove('glow')})}
-function gEnd(won){if(gOver)return;gOver=true;gRunning=false;clearInterval(gTimer);clearTimeout(gHelp);$('glol').classList.remove('on','fast');refreshSubs();S.gameDone=true;setTime('23:59');const used=30-gTime;badge('set',0);
- $('gbody').innerHTML='<div class="result">'+(won?'<p class="s">'+used+' s</p><h3>Cancellation requested ✓</h3><p>Processing time: <b>5–7 business days</b>.<br>Your order arrives: <b>tonight. Now.</b></p><p class="small">Too late, Peter. The courier is already outside.</p>':'<p class="s">0:00</p><h3>Time’s up.</h3><p>Don’t worry. Nobody has ever cancelled. Not once.</p><p class="small">The courier is already outside.</p>')+'</div>';
+function gEnd(won){if(gOver)return;gOver=true;gRunning=false;clearInterval(gTimer);clearTimeout(gHelp);$('glol').classList.remove('on','fast');S.gameDone=true;refreshSubs();setTime('23:59');const used=30-gTime;badge('set',0);
+ $('gbody').innerHTML='<div class="result">'+(won?'<p class="s">'+used+' s</p><h3>Cancellation requested ✓</h3><p>Processing time: <b>5–7 business days</b>.<br>Your order arrives: <b>tonight. Now.</b></p><div class="toolate">TOO LATE, PETER.</div><p><b>The courier is already outside.</b></p>':'<p class="s">0:00</p><h3>Time’s up.</h3><p>Don’t worry. Nobody has ever cancelled. Not once.</p><div class="toolate">TOO LATE, PETER.</div><p><b>The courier is already outside.</b></p>')+'</div>';sfx.knock();
  setTimeout(doorbell,reduce?1500:4500)}
 
 /* ENDING */
